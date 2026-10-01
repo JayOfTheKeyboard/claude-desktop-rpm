@@ -1,5 +1,5 @@
-%global claude_version 2.2553.1
-%global electron_ver   44.2.0
+%global claude_version 2.16120.0
+%global electron_ver   44.4.3
 %global nodepty_ver    1.2.0-beta.14
 
 Name:           claude-desktop
