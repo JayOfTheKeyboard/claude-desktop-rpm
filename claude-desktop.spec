@@ -4,7 +4,7 @@
 
 Name:           claude-desktop
 Version:        %{claude_version}
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Claude Desktop for Linux
 License:        Proprietary
 URL:            https://claude.com/download/
@@ -255,7 +255,7 @@ chmod 0755 %{buildroot}%{_bindir}/claude-desktop
 
 # --- desktop file -----------------------------------------------------------
 mkdir -p %{buildroot}%{_datadir}/applications
-cat > %{buildroot}%{_datadir}/applications/claude-desktop.desktop << 'DESKTOP'
+cat > %{buildroot}%{_datadir}/applications/com.anthropic.Claude.desktop << 'DESKTOP'
 [Desktop Entry]
 Name=Claude
 Exec=claude-desktop %u
@@ -268,7 +268,7 @@ StartupWMClass=claude
 DESKTOP
 desktop-file-install \
     --dir=%{buildroot}%{_datadir}/applications \
-    %{buildroot}%{_datadir}/applications/claude-desktop.desktop
+    %{buildroot}%{_datadir}/applications/com.anthropic.Claude.desktop
 
 # --- icons -------------------------------------------------------------------
 for size in 16 24 32 48 64 256; do
@@ -283,7 +283,7 @@ done
 %files
 %{_bindir}/claude-desktop
 %{_libdir}/%{name}
-%{_datadir}/applications/claude-desktop.desktop
+%{_datadir}/applications/com.anthropic.Claude.desktop
 %{_datadir}/icons/hicolor/*/apps/claude-desktop.png
 
 %post
@@ -292,6 +292,14 @@ touch -h %{_datadir}/icons/hicolor >/dev/null 2>&1 || :
 update-desktop-database %{_datadir}/applications || :
 
 %changelog
+* Thu Oct 01 2026 Claude Desktop Linux Maintainers - 2.16120.0-2
+- name the desktop entry com.anthropic.Claude.desktop to match the Wayland app_id
+  Electron takes from package.json desktopName, so the window gets its icon
+
+* Thu Oct 01 2026 Claude Desktop Linux Maintainers - 2.16120.0-1
+- update to Claude Desktop 2.16120.0
+- update Electron from 44.2.0 to 44.4.3
+
 * Tue Sep 22 2026 Claude Desktop Linux Maintainers - 2.2553.1-1
 - update to Claude Desktop 2.2553.1
 - update Electron from 41.6.1 to 44.2.0, node-pty to 1.2.0-beta.14
