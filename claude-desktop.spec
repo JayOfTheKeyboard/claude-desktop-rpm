@@ -1,10 +1,10 @@
-%global claude_version 2.16120.0
-%global electron_ver   44.4.3
+%global claude_version 2.42304.0
+%global electron_ver   44.7.2
 %global nodepty_ver    1.2.0-beta.14
 
 Name:           claude-desktop
 Version:        %{claude_version}
-Release:        2%{?dist}
+Release:        1%{?dist}
 Summary:        Claude Desktop for Linux
 License:        Proprietary
 URL:            https://claude.com/download/
@@ -160,6 +160,8 @@ sed -i 's/titleBarStyle:"hidden"/titleBarStyle:"default"/g'      $_idx
 sed -i 's/titleBarStyle:"hiddenInset"/titleBarStyle:"default"/g' $_idx
 
 # Linux platform detection for Claude Code
+# (upstream ships the linux branch itself as of 2.42304.0 and uses `throw Error`, so
+# this no longer matches there; kept for older releases and harmless when it misses)
 sed -i 's/if(process\.platform==="darwin")return e==="arm64"?"darwin-arm64":"darwin-x64";if(process\.platform==="win32")return e==="arm64"?"win32-arm64":"win32-x64";throw new Error/if(process.platform==="darwin")return e==="arm64"?"darwin-arm64":"darwin-x64";if(process.platform==="win32")return e==="arm64"?"win32-arm64":"win32-x64";if(process.platform==="linux")return e==="arm64"?"linux-arm64":"linux-x64";throw new Error/g' $_idx
 
 # file:// origin validation
